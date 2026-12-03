@@ -6,7 +6,12 @@ String catalogProductCount(int count) =>
     count == 1 ? '1 producto' : '$count productos';
 
 IconData catalogIconFor(String id) => switch (id) {
-  'impresoras' || 'multifuncionales' => Icons.print_outlined,
+  'impresion' || 'impresoras' || 'multifuncionales' => Icons.print_outlined,
+  'computo' => Icons.computer_outlined,
+  'celulares' => Icons.phone_android_outlined,
+  'redes' => Icons.router_outlined,
+  'gaming' => Icons.sports_esports_outlined,
+  'audio-y-video' => Icons.speaker_group_outlined,
   'impresoras-wifi' => Icons.wifi_outlined,
   'perifericos' || 'teclados' => Icons.keyboard_outlined,
   'mouse' => Icons.mouse_outlined,

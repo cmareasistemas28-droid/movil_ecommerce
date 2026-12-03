@@ -7,10 +7,14 @@ class ProfileGuestView extends StatelessWidget {
     super.key,
     required this.onExplore,
     this.onGoogleSignIn,
+    this.onRegister,
+    this.onLogin,
   });
 
   final VoidCallback onExplore;
   final VoidCallback? onGoogleSignIn;
+  final VoidCallback? onRegister;
+  final VoidCallback? onLogin;
 
   @override
   Widget build(BuildContext context) => Align(
@@ -52,7 +56,9 @@ class ProfileGuestView extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Inicia sesión con Google para tener tus compras y favoritos siempre a mano.',
+                    onRegister == null
+                        ? 'Inicia sesión con Google para tener tus compras y favoritos siempre a mano.'
+                        : 'Crea tu cuenta para tener tus compras y favoritos siempre a mano.',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
@@ -77,6 +83,22 @@ class ProfileGuestView extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
+                  if (onLogin != null) ...[
+                    OutlinedButton.icon(
+                      onPressed: onLogin,
+                      icon: const Icon(Icons.mail_outline_rounded),
+                      label: const Text('Iniciar sesión con correo'),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+                  if (onRegister != null) ...[
+                    OutlinedButton.icon(
+                      onPressed: onRegister,
+                      icon: const Icon(Icons.person_add_alt_1_outlined),
+                      label: const Text('Crear cuenta'),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
                   TextButton(
                     onPressed: onExplore,
                     child: const Text('Seguir explorando'),

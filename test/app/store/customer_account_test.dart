@@ -4,7 +4,9 @@ import 'package:cibermax_movil/app/store/shop_controller.dart';
 import 'package:cibermax_movil/app/store/customer_account.dart';
 import 'package:cibermax_movil/app/data/preferences_customer_account_repository.dart';
 import 'package:cibermax_movil/features/categories/data/repositories/demo_category_repository.dart';
-import 'package:cibermax_movil/features/products/data/repositories/demo_product_repository.dart';
+
+import '../../support/demo_product_repository.dart';
+
 import 'package:cibermax_movil/features/orders/domain/entities/customer_order.dart';
 
 ShopController controller([CustomerAccountRepository? repository]) =>

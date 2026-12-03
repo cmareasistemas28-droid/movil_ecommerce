@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_theme.dart';
+import '../../../../shared/widgets/source_image.dart';
 import '../../domain/entities/product.dart';
 import 'product_image.dart';
 
@@ -23,6 +24,15 @@ class ProductGallery extends StatefulWidget {
 
 class _ProductGalleryState extends State<ProductGallery> {
   int _selected = 0;
+
+  @override
+  void didUpdateWidget(covariant ProductGallery oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_selected >= widget.product.images.length ||
+        oldWidget.product.id != widget.product.id) {
+      _selected = 0;
+    }
+  }
 
   @override
   Widget build(BuildContext context) => Column(
@@ -57,23 +67,19 @@ class _ProductGalleryState extends State<ProductGallery> {
             child: widget.information!,
           ),
         ),
-      if (widget.product.imageAssets.length > 1) ...[
+      if (widget.product.images.length > 1) ...[
         const SizedBox(height: 12),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            for (
-              var index = 0;
-              index < widget.product.imageAssets.length;
-              index++
-            )
+            for (var index = 0; index < widget.product.images.length; index++)
               Semantics(
                 button: true,
                 selected: _selected == index,
                 label:
-                    'Ver foto ${index + 1} de ${widget.product.imageAssets.length}',
+                    'Ver foto ${index + 1} de ${widget.product.images.length}',
                 child: Material(
                   color: Colors.white,
                   shape: RoundedRectangleBorder(
@@ -94,12 +100,9 @@ class _ProductGalleryState extends State<ProductGallery> {
                       height: 52,
                       child: Padding(
                         padding: const EdgeInsets.all(4),
-                        child: Image.asset(
-                          widget.product.imageAssets[index],
-                          fit: BoxFit.contain,
+                        child: SourceImage(
+                          source: widget.product.images[index],
                           excludeFromSemantics: true,
-                          errorBuilder: (_, _, _) =>
-                              const Icon(Icons.broken_image_outlined),
                         ),
                       ),
                     ),

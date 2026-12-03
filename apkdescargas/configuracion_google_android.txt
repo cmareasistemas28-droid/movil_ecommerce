@@ -1,0 +1,27 @@
+CIBER-MAX: DATOS PARA REVISAR GOOGLE SIGN-IN EN ANDROID
+
+Para el administrador de Google Cloud del proyecto CiberMaxSaul:
+
+La app permite elegir una cuenta de Google, pero el SDK Android termina sin entregar un idToken. Antes la app ocultaba ese resultado como una cancelacion; ahora muestra el error. La configuracion OAuth de Google Cloud sigue pendiente de comprobar.
+
+1. En Google Cloud, seleccionar el proyecto del cliente web que valida la API.
+2. Abrir Google Auth Platform > Clients (o APIs y servicios > Credenciales).
+3. Comprobar si existe un cliente OAuth de tipo Android para estos datos exactos. Si falta, registrarlo:
+
+Nombre del paquete: com.example.cibermax_movil
+SHA-1: C2:5B:B9:B8:97:0E:06:CB:26:25:A0:B9:EB:08:91:55:6A:8D:1C:2D
+
+La SHA-1 fue verificada directamente en los APK cibermax_1.apk y cibermax_2.apk. Ambos usan la misma firma de desarrollo.
+
+4. Confirmar que el cliente OAuth web del proyecto y el que espera el servidor coincidan con el utilizado por Flutter:
+
+127553249422-7u24jr0rf2j8epecrmq9342plb2d6k2k.apps.googleusercontent.com
+
+Si el identificador web correcto es diferente, proporcionar su valor exacto en texto para corregir y recompilar la app. No enviar secretos OAuth, contrasenas ni archivos de claves.
+
+Si el identificador web ya coincide y solo faltaba registrar el cliente Android, esa correccion se realiza en Google Cloud y no requiere cambiar el codigo Flutter. Despues debe probarse nuevamente con una cuenta real y confirmar que /auth/google recibe el idToken y devuelve la sesion o el registro pendiente.
+
+La causa concreta aun no se ha confirmado: el SDK puede devolver el mismo resultado tanto por una cancelacion como por ciertos errores de configuracion.
+
+Referencia oficial:
+https://pub.dev/packages/google_sign_in_android#troubleshooting

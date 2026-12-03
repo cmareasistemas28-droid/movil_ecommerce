@@ -58,10 +58,7 @@ class SubcategoriesPage extends StatelessWidget {
                 onTap: openProducts,
               ),
               const SizedBox(height: 24),
-              Text(
-                'Subcategorías',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              Text('Clases', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 16),
               for (final subcategory in subcategories)
                 Padding(
@@ -72,7 +69,7 @@ class SubcategoriesPage extends StatelessWidget {
                     subtitle: catalogProductCount(
                       shop.productsForSubcategory(subcategory.id).length,
                     ),
-                    icon: catalogIconFor(subcategory.id),
+                    icon: catalogIconFor(subcategory.slug ?? subcategory.id),
                     onTap: () => openProducts(subcategory.id),
                   ),
                 ),

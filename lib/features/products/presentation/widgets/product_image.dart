@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_theme.dart';
+import '../../../../shared/widgets/source_image.dart';
 import '../../domain/entities/product.dart';
 
 class ProductImage extends StatelessWidget {
@@ -21,25 +22,21 @@ class ProductImage extends StatelessWidget {
     height: height,
     width: double.infinity,
     decoration: BoxDecoration(
-      color: product.imageAssets.isEmpty ? ShopColors.mint : Colors.white,
+      color: product.images.isEmpty && product.art.isNotEmpty
+          ? ShopColors.mint
+          : Theme.of(context).colorScheme.surface,
       borderRadius: borderRadius,
     ),
-    child: Image.asset(
-      product.imageAssets.isEmpty
-          ? 'assets/images/products/${product.art}.png'
-          : product.imageAssets[imageIndex],
-      fit: BoxFit.contain,
-      semanticLabel: 'Ilustración de ${product.name}',
-      errorBuilder: (_, _, _) => Semantics(
-        label: 'Imagen no disponible: ${product.name}',
-        child: const Center(
-          child: Icon(
-            Icons.devices_other_outlined,
-            size: 56,
-            color: ShopColors.green,
-          ),
-        ),
-      ),
+    child: SourceImage(
+      source: product.images.isEmpty
+          ? product.primaryImage
+          : product.images[imageIndex],
+      height: height,
+      semanticLabel:
+          product.imageLabels[product.images.isEmpty
+              ? product.primaryImage
+              : product.images[imageIndex]] ??
+          'Ilustración de ${product.name}',
     ),
   );
 }

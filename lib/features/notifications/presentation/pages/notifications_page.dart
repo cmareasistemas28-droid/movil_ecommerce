@@ -75,16 +75,15 @@ class NotificationsPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Wrap(
+                          alignment: WrapAlignment.spaceBetween,
+                          spacing: 8,
+                          runSpacing: 4,
                           children: [
-                            Expanded(
-                              child: Text(
-                                notice.title,
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
+                            Text(
+                              notice.title,
+                              style: Theme.of(context).textTheme.titleMedium,
                             ),
-                            const SizedBox(width: 8),
                             Text(
                               accountDate(context, notice.createdAt),
                               style: TextStyle(

@@ -31,9 +31,7 @@ class OrderLine {
     name: item.product.name,
     unitPriceCents: item.product.priceCents,
     quantity: item.quantity,
-    imageAsset: item.product.imageAssets.isEmpty
-        ? 'assets/images/products/${item.product.art}.png'
-        : item.product.imageAssets.first,
+    imageAsset: item.product.primaryImage ?? '',
   );
   Map<String, dynamic> toJson() => {
     'productId': productId,

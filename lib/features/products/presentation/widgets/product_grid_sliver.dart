@@ -5,8 +5,13 @@ import 'product_card.dart';
 
 /// Builds visible product rows on demand, including long demo catalogs.
 class ProductGridSliver extends StatelessWidget {
-  const ProductGridSliver({super.key, required this.products});
+  const ProductGridSliver({
+    super.key,
+    required this.products,
+    this.compact = false,
+  });
   final List<Product> products;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) => SliverLayoutBuilder(
@@ -32,6 +37,7 @@ class ProductGridSliver extends StatelessWidget {
                       ? ProductCard(
                           key: ValueKey(products[row * columns + column].id),
                           product: products[row * columns + column],
+                          compact: compact,
                         )
                       : const SizedBox.shrink(),
                 ),

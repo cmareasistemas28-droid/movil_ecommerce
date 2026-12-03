@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../widgets/profile_editor_layout.dart';
+import '../../../auth/domain/registration_validation.dart';
 
 class ProfileDocumentValue {
   const ProfileDocumentValue(this.type, this.number);
@@ -15,9 +16,11 @@ class ProfileDocumentEditPage extends StatefulWidget {
     super.key,
     this.initialType,
     required this.initialNumber,
+    this.documentTypes = const ['DNI', 'CIP'],
   });
   final String? initialType;
   final String initialNumber;
+  final List<String> documentTypes;
 
   @override
   State<ProfileDocumentEditPage> createState() =>
@@ -63,7 +66,7 @@ class _ProfileDocumentEditPageState extends State<ProfileDocumentEditPage> {
           const SizedBox(height: 12),
           Row(
             children: [
-              for (final type in ['DNI', 'CIP']) ...[
+              for (final type in widget.documentTypes) ...[
                 if (type != 'DNI') const SizedBox(width: 10),
                 Expanded(
                   child: Semantics(
@@ -113,13 +116,19 @@ class _ProfileDocumentEditPageState extends State<ProfileDocumentEditPage> {
             label: 'Número de documento',
             child: TextFormField(
               controller: _number,
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              keyboardType: _type == 'CE'
+                  ? TextInputType.text
+                  : TextInputType.number,
+              inputFormatters: _type == 'CE'
+                  ? null
+                  : [FilteringTextInputFormatter.digitsOnly],
               textInputAction: TextInputAction.done,
               cursorColor: ReferenceColors.accent,
               style: const TextStyle(fontSize: 14, height: 1.2),
               onFieldSubmitted: (_) => _save(),
-              validator: (value) => value == null || value.trim().isEmpty
+              validator: (value) => widget.documentTypes.contains('CE')
+                  ? RegistrationValidation.document(_type, value)
+                  : value == null || value.trim().isEmpty
                   ? 'Ingresa tu número de documento.'
                   : null,
               decoration: profileEditorInput(

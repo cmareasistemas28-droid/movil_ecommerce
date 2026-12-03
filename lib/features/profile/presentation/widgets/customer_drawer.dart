@@ -5,6 +5,8 @@ import '../../../../app/store/shop_scope.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../shared/widgets/reference_circle_button.dart';
 import '../../../../shared/widgets/shop_surface.dart';
+import '../../../auth/domain/entities/auth_session.dart';
+import '../../../auth/presentation/widgets/customer_avatar.dart';
 
 class CustomerDrawer extends StatelessWidget {
   const CustomerDrawer({
@@ -21,12 +23,22 @@ class CustomerDrawer extends StatelessWidget {
     required this.onNotifications,
     required this.onOrders,
     required this.onReviews,
+    this.user,
+    this.onRegister,
+    this.onLogin,
+    this.onRetryProfile,
+    this.notice,
+    this.onReturns,
   });
   final bool isSignedIn;
+  final AuthUser? user;
+  final VoidCallback? onRegister;
+  final VoidCallback? onLogin, onRetryProfile;
+  final String? notice;
   final bool isDark;
   final VoidCallback onProfile;
   final VoidCallback onClose;
-  final VoidCallback onSignIn;
+  final VoidCallback? onSignIn;
   final VoidCallback onSignOut;
   final VoidCallback onFavorites;
   final VoidCallback onToggleTheme;
@@ -34,6 +46,7 @@ class CustomerDrawer extends StatelessWidget {
   final VoidCallback onNotifications;
   final VoidCallback onOrders;
   final VoidCallback onReviews;
+  final VoidCallback? onReturns;
 
   @override
   Widget build(BuildContext context) {
@@ -92,13 +105,10 @@ class CustomerDrawer extends StatelessWidget {
                           onTap: onProfile,
                           child: Row(
                             children: [
-                              Container(
-                                width: 50,
-                                height: 50,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: ReferenceColors.coral,
-                                ),
+                              CustomerAvatar(
+                                photo: user?.photo,
+                                size: 50,
+                                color: ReferenceColors.coral,
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -106,7 +116,9 @@ class CustomerDrawer extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      isSignedIn ? 'Jack Perez' : 'Bienvenido',
+                                      isSignedIn
+                                          ? user?.fullName ?? ''
+                                          : 'Bienvenido',
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleLarge,
@@ -114,8 +126,10 @@ class CustomerDrawer extends StatelessWidget {
                                     const SizedBox(height: 4),
                                     Text(
                                       isSignedIn
-                                          ? '+51972657028'
-                                          : 'Inicia sesión con Google',
+                                          ? user?.displayPhone ?? ''
+                                          : onRegister == null
+                                          ? 'Inicia sesión con Google'
+                                          : 'Inicia sesión o crea tu cuenta',
                                       style: TextStyle(
                                         fontSize: 12,
                                         color: colors.onSurfaceVariant,
@@ -154,7 +168,7 @@ class CustomerDrawer extends StatelessWidget {
                               const SizedBox(width: 10),
                               Expanded(
                                 child: _ProfileStat(
-                                  '${shop.products.where((product) => shop.isFavorite(product.id)).length}',
+                                  '${shop.customer?.favoriteCount ?? shop.products.where((product) => shop.isFavorite(product.id)).length}',
                                   'Favoritos',
                                 ),
                               ),
@@ -169,11 +183,51 @@ class CustomerDrawer extends StatelessWidget {
                           ),
                         ] else ...[
                           const SizedBox(height: 20),
+                          if (notice != null) ...[
+                            Text(
+                              notice!,
+                              style: TextStyle(color: colors.error),
+                            ),
+                            const SizedBox(height: 12),
+                          ],
+                          if (onRetryProfile != null) ...[
+                            FilledButton(
+                              onPressed: onRetryProfile,
+                              child: const Text('Cargar mi perfil'),
+                            ),
+                            TextButton(
+                              onPressed: onSignOut,
+                              child: const Text('Cerrar sesión'),
+                            ),
+                            const SizedBox(height: 12),
+                          ],
                           FilledButton.icon(
                             onPressed: onSignIn,
                             icon: const Icon(Icons.login_rounded, size: 18),
                             label: const Text('Continuar con Google'),
                           ),
+                          if (onLogin != null) ...[
+                            const SizedBox(height: 12),
+                            OutlinedButton.icon(
+                              onPressed: onLogin,
+                              icon: const Icon(
+                                Icons.mail_outline_rounded,
+                                size: 20,
+                              ),
+                              label: const Text('Iniciar sesión con correo'),
+                            ),
+                          ],
+                          if (onRegister != null) ...[
+                            const SizedBox(height: 12),
+                            OutlinedButton.icon(
+                              onPressed: onRegister,
+                              icon: const Icon(
+                                Icons.person_add_alt_1_outlined,
+                                size: 20,
+                              ),
+                              label: const Text('Crear cuenta'),
+                            ),
+                          ],
                         ],
                       ],
                     ),
@@ -208,9 +262,10 @@ class CustomerDrawer extends StatelessWidget {
                         CupertinoIcons.heart,
                         onTap: onFavorites,
                       ),
-                      const _DrawerRow(
+                      _DrawerRow(
                         'Devoluciones',
                         Icons.assignment_return_outlined,
+                        onTap: onReturns,
                       ),
                       _DrawerRow(
                         'Mis reseñas',

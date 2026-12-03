@@ -1,5 +1,39 @@
 import 'package:flutter/material.dart';
 
+class CatalogFilterLine extends StatelessWidget {
+  const CatalogFilterLine({
+    super.key,
+    required this.label,
+    required this.child,
+  });
+  final String label;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final title = Text(
+        label,
+        style: Theme.of(context).textTheme.labelLarge
+            ?.copyWith(fontSize: 12, fontWeight: FontWeight.w600),
+      );
+      if (constraints.maxWidth < 300 ||
+          MediaQuery.textScalerOf(context).scale(14) > 19) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [title, const SizedBox(height: 4), child],
+        );
+      }
+      return Row(
+        children: [
+          SizedBox(width: 80, child: title),
+          Expanded(child: child),
+        ],
+      );
+    },
+  );
+}
+
 /// A single filter row that scrolls horizontally without wrapping its options.
 class CatalogFilterRow extends StatelessWidget {
   const CatalogFilterRow({

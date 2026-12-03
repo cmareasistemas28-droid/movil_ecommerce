@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Date: Thu, 19 Nov 2026 01:47:57 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+access-control-allow-origin: *
+Cache-Control: no-cache, private
+cf-cache-status: DYNAMIC
+rndr-id: 0e52cd22-cb35-4a25
+Server: cloudflare
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 120
+x-ratelimit-remaining: 118
+x-render-origin-server: nginx/1.30.6
+vary: accept-encoding
+CF-RAY: a5cb8cc38b3e3d82-LIM
+alt-svc: h3=":443"; ma=86400
+

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>
+            try {
+                const tema = localStorage.getItem('panel.tema') || 'claro';
+                const enPanel = location.pathname.startsWith('/personal') && location.pathname !== '/personal/login';
+
+                if (enPanel && (tema === 'oscuro' || (tema === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches))) {
+                    document.documentElement.dataset.theme = 'dark';
+                }
+
+                if (enPanel && localStorage.getItem('panel.menu') === 'colapsado') {
+                    document.documentElement.dataset.sidebar = 'colapsado';
+                }
+            } catch {}
+        </script>
+        <style>
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/build/assets/outfit-300-normal-CRYTwY6m.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/build/assets/outfit-300-normal-AWLfuCom.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/build/assets/outfit-400-normal-BGsTXAXT.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/build/assets/outfit-400-normal-DMwTpYkH.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/build/assets/outfit-500-normal-DKnIMDSk.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/build/assets/outfit-500-normal-ClnHRwRh.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/build/assets/outfit-600-normal-B7SfZ07L.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/build/assets/outfit-600-normal-BEfTtDA7.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/build/assets/outfit-700-normal-Cu9v6i1X.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/build/assets/outfit-700-normal-D4itBLBr.woff") format("woff");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --font-outfit: "Outfit";
+}
+
+.font-outfit {
+  font-family: var(--font-outfit);
+}
+</style>                <link rel="preload" as="style" href="https://ecomers-ciber-max-laravel.onrender.com/build/assets/app-BNX8nCbU.css" /><link rel="modulepreload" as="script" href="https://ecomers-ciber-max-laravel.onrender.com/build/assets/app-CmQ854vl.js" /><link rel="modulepreload" as="script" href="https://ecomers-ciber-max-laravel.onrender.com/build/assets/bundle-mjs-D5H7sajE.js" /><link rel="modulepreload" as="script" href="https://ecomers-ciber-max-laravel.onrender.com/build/assets/proxy-BgLsEkRR.js" /><link rel="modulepreload" as="script" href="https://ecomers-ciber-max-laravel.onrender.com/build/assets/Button-BjQAR_P4.js" /><link rel="stylesheet" href="https://ecomers-ciber-max-laravel.onrender.com/build/assets/app-BNX8nCbU.css" /><script type="module" src="https://ecomers-ciber-max-laravel.onrender.com/build/assets/app-CmQ854vl.js"></script>            </head>
+    <body class="bg-page font-sans text-ink antialiased">
+        <div id="app" data-page="{&quot;component&quot;:&quot;Error&quot;,&quot;props&quot;:{&quot;estado&quot;:403,&quot;titulo&quot;:&quot;No tienes acceso a esta secci\u00f3n&quot;,&quot;mensaje&quot;:&quot;Tu cuenta no tiene permiso para ver esta p\u00e1gina. Si crees que es un error, pide acceso al administrador.&quot;},&quot;url&quot;:&quot;\/storage\/productos\/4\/gGp5C3KcHeswOzAOeQqnIW9c52LFlqP4EzrhKkzl.jpg&quot;,&quot;version&quot;:&quot;&quot;,&quot;clearHistory&quot;:false,&quot;encryptHistory&quot;:false}"></div>    </body>
+</html>

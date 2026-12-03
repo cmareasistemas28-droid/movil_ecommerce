@@ -81,7 +81,7 @@ class PromoBanner extends StatelessWidget {
                   errorBuilder: (_, _, _) => const Icon(
                     Icons.headphones_outlined,
                     size: 80,
-                    color: ShopColors.green,
+                    color: ShopColors.accent,
                   ),
                 ),
               ),

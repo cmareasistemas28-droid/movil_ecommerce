@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:cibermax_movil/features/products/data/repositories/demo_product_repository.dart';
+
+import '../../../support/demo_product_repository.dart';
 
 void main() {
   test(

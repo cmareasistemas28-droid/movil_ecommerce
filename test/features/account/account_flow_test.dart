@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:cibermax_movil/app/app.dart';
+
+import '../../support/test_catalog_app.dart';
+
 import 'package:cibermax_movil/app/store/shop_scope.dart';
 import 'package:cibermax_movil/features/home/presentation/pages/home_page.dart';
 import 'package:cibermax_movil/features/profile/presentation/widgets/customer_drawer.dart';
@@ -15,6 +17,7 @@ import 'package:cibermax_movil/features/notifications/presentation/pages/notific
 import 'package:cibermax_movil/features/reviews/presentation/pages/my_reviews_page.dart';
 import 'package:cibermax_movil/features/reviews/presentation/pages/review_form_page.dart';
 import 'package:cibermax_movil/features/cart/presentation/pages/cart_page.dart';
+import 'package:cibermax_movil/features/products/presentation/pages/products_page.dart';
 
 Future<void> openAccount(WidgetTester tester, String label) async {
   await tester.tap(find.widgetWithText(NavigationDestination, 'Perfil'));
@@ -51,6 +54,25 @@ Future<void> saveForm(WidgetTester tester, String key) async {
 }
 
 void main() {
+  testWidgets('favorites and reviews shortcuts open the Products tab', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const TestCatalogApp());
+    await tester.pumpAndSettle();
+    for (final label in ['Mis favoritos', 'Mis reseñas']) {
+      await openAccount(tester, label);
+      await tester.tap(find.text('Ir a productos'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ProductsPage), findsOneWidget);
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        1,
+      );
+      expect(find.text('Ir a productos'), findsNothing);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   for (final layout in [
     (size: const Size(375, 812), dark: false),
     (size: const Size(812, 375), dark: true),
@@ -66,7 +88,7 @@ void main() {
           tester.view.resetDevicePixelRatio();
           tester.platformDispatcher.clearTextScaleFactorTestValue();
         });
-        await tester.pumpWidget(const CibermaxApp());
+        await tester.pumpWidget(const TestCatalogApp());
         await tester.pumpAndSettle();
         final root = tester.element(find.byType(HomePage));
         final shop = ShopScope.of(root);
@@ -110,12 +132,7 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
-          final scroll = find
-              .descendant(
-                of: find.byType(ListView).last,
-                matching: find.byType(Scrollable),
-              )
-              .first;
+          final scroll = find.byType(Scrollable).last;
           await tester.drag(scroll, const Offset(0, -1400));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
@@ -129,7 +146,7 @@ void main() {
   testWidgets('profile addresses can be validated, added, edited and deleted', (
     tester,
   ) async {
-    await tester.pumpWidget(const CibermaxApp());
+    await tester.pumpWidget(const TestCatalogApp());
     await tester.pumpAndSettle();
     final shop = ShopScope.of(tester.element(find.byType(HomePage)));
     await openAccount(tester, 'Mis direcciones');
@@ -174,7 +191,7 @@ void main() {
   testWidgets(
     'written reviews appear under the corresponding product and in My reviews',
     (tester) async {
-      await tester.pumpWidget(const CibermaxApp());
+      await tester.pumpWidget(const TestCatalogApp());
       await tester.pumpAndSettle();
       final root = tester.element(find.byType(HomePage));
       final shop = ShopScope.of(root);
@@ -225,6 +242,9 @@ void main() {
       expect(find.text('Actualicé mi opinión del producto.'), findsOneWidget);
       await tester.tap(find.byTooltip('Eliminar reseña de ${product.name}'));
       await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Eliminar'));
+      await tester.pumpAndSettle();
       expect(find.text('Todavía no escribiste reseñas'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
@@ -233,7 +253,7 @@ void main() {
   testWidgets('order notices open order details and can be marked read', (
     tester,
   ) async {
-    await tester.pumpWidget(const CibermaxApp());
+    await tester.pumpWidget(const TestCatalogApp());
     await tester.pumpAndSettle();
     final shop = ShopScope.of(tester.element(find.byType(HomePage)));
     await shop.saveAddress(

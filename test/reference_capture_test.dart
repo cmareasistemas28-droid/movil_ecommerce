@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:cibermax_movil/app/app.dart';
+
+import 'support/test_catalog_app.dart';
+
 import 'package:cibermax_movil/app/store/shop_scope.dart';
 import 'package:cibermax_movil/features/home/presentation/pages/home_page.dart';
 import 'package:cibermax_movil/features/profile/presentation/widgets/customer_drawer.dart';
@@ -52,7 +54,7 @@ void main() {
       });
       final boundary = GlobalKey();
       await tester.pumpWidget(
-        RepaintBoundary(key: boundary, child: const CibermaxApp()),
+        RepaintBoundary(key: boundary, child: const TestCatalogApp()),
       );
       await tester.pumpAndSettle();
 
@@ -133,6 +135,28 @@ void main() {
       }
 
       await capture('home');
+      if (const bool.fromEnvironment('CAPTURE_HOME_ONLY')) {
+        final homeScroll = find
+            .descendant(
+              of: find.byKey(const PageStorageKey('home-scroll')),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey('home-all-offers')),
+          200,
+          scrollable: homeScroll,
+        );
+        await capture('home-offers');
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('home-benefits')),
+          200,
+          scrollable: homeScroll,
+        );
+        await capture('home-benefits');
+        expect(tester.takeException(), isNull);
+        return;
+      }
       await tester.tap(find.widgetWithText(NavigationDestination, 'Productos'));
       await tester.pumpAndSettle();
       await capture('products');

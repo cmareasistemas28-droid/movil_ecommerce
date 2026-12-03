@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:cibermax_movil/app/app.dart';
+
+import '../../../support/test_catalog_app.dart';
+
 import 'package:cibermax_movil/features/home/presentation/pages/home_page.dart';
 import 'package:cibermax_movil/features/splash/presentation/pages/splash_page.dart';
 
@@ -18,7 +20,7 @@ void main() {
         }
       }
 
-      await tester.pumpWidget(const CibermaxApp());
+      await tester.pumpWidget(const TestCatalogApp());
       expect(find.byType(SplashPage), findsOneWidget);
       expect(find.byType(HomePage), findsNothing);
       final fade = find.byKey(const Key('splash-fade'));
@@ -63,7 +65,7 @@ void main() {
   testWidgets('disposing splash stops the ticker and does not navigate later', (
     tester,
   ) async {
-    await tester.pumpWidget(const CibermaxApp());
+    await tester.pumpWidget(const TestCatalogApp());
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 2));
@@ -76,7 +78,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await tester.pumpWidget(const CibermaxApp());
+    await tester.pumpWidget(const TestCatalogApp());
     expect(find.byKey(const Key('splash-fade')), findsNothing);
     expect(find.image(const AssetImage(SplashPage.logoAsset)), findsOneWidget);
     await tester.pumpAndSettle();

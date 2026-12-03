@@ -8,6 +8,8 @@ import '../widgets/profile_guest_view.dart';
 import 'profile_birth_date_edit_page.dart';
 import 'profile_document_edit_page.dart';
 import 'profile_text_edit_page.dart';
+import '../../../auth/domain/entities/auth_session.dart';
+import '../../../auth/presentation/widgets/customer_avatar.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({
@@ -16,11 +18,17 @@ class ProfilePage extends StatefulWidget {
     this.isSignedIn = false,
     this.onGoogleSignIn,
     this.onSignOut,
+    this.user,
+    this.onRegister,
+    this.onLogin,
   });
   final VoidCallback onBack;
   final bool isSignedIn;
   final VoidCallback? onGoogleSignIn;
   final VoidCallback? onSignOut;
+  final AuthUser? user;
+  final VoidCallback? onRegister;
+  final VoidCallback? onLogin;
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -28,15 +36,32 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   final _values = <String, String>{
-    'Nombres': 'Jack',
-    'Apellidos': 'Perez',
+    'Nombres': '',
+    'Apellidos': '',
     'Número de documento': '',
-    'Número de celular': '+51972657028',
+    'Número de celular': '',
     'Segundo número de celular': '',
   };
   String? _documentType;
   DateTime? _birthDate;
   bool _passwordPreview = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final user = widget.user;
+    if (user != null) {
+      _values.addAll({
+        'Nombres': user.firstNames,
+        'Apellidos': user.lastNames,
+        'Número de documento': user.documentNumber,
+        'Número de celular': user.displayPhone,
+      });
+      _documentType = user.documentType;
+      _birthDate = user.birthDate;
+      _passwordPreview = true;
+    }
+  }
 
   String get _fullName =>
       '${_values['Nombres']} ${_values['Apellidos']}'.trim();
@@ -95,6 +120,9 @@ class _ProfilePageState extends State<ProfilePage> {
       ProfileDocumentEditPage(
         initialType: _documentType,
         initialNumber: _values['Número de documento']!,
+        documentTypes: widget.user == null
+            ? const ['DNI', 'CIP']
+            : const ['DNI', 'CE', 'RUC'],
       ),
     );
     if (!mounted || document == null) return;
@@ -147,6 +175,8 @@ class _ProfilePageState extends State<ProfilePage> {
               ProfileGuestView(
                 onExplore: widget.onBack,
                 onGoogleSignIn: widget.onGoogleSignIn,
+                onRegister: widget.onRegister,
+                onLogin: widget.onLogin,
               )
             else ...[
               const SizedBox(height: 22),
@@ -170,13 +200,11 @@ class _ProfilePageState extends State<ProfilePage> {
                         ),
                         alignment: Alignment.center,
                         child: ExcludeSemantics(
-                          child: Text(
-                            _initials,
-                            style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
+                          child: CustomerAvatar(
+                            photo: widget.user?.photo,
+                            initials: _initials,
+                            size: 78,
+                            color: ReferenceColors.avatar,
                           ),
                         ),
                       ),
@@ -268,10 +296,10 @@ class _ProfilePageState extends State<ProfilePage> {
                 keyboardType: TextInputType.phone,
               ),
               const _FieldDivider(),
-              const _ProfileField(
+              _ProfileField(
                 icon: CupertinoIcons.envelope,
                 title: 'Correo electrónico',
-                value: 'jackdev2399@gmail.com',
+                value: widget.user?.email ?? 'jackdev2399@gmail.com',
                 locked: true,
               ),
               const _FieldDivider(),

@@ -6,9 +6,12 @@ import '../store/customer_account.dart';
 
 class PreferencesCustomerAccountRepository
     implements CustomerAccountRepository {
-  PreferencesCustomerAccountRepository(this.preferences);
+  PreferencesCustomerAccountRepository(this.preferences, {String? accountKey})
+    : _key = accountKey == null
+          ? 'cibermax.customer-account.v1'
+          : 'cibermax.customer-account.v1.user.${base64Url.encode(utf8.encode(accountKey))}';
   final SharedPreferences preferences;
-  static const _key = 'cibermax.customer-account.v1';
+  final String _key;
   @override
   CustomerAccount load() {
     final source = preferences.getString(_key);

@@ -4,6 +4,7 @@ import '../../app/router/instant_page_route.dart';
 import 'shop_layout.dart';
 import 'shop_surface.dart';
 import 'reference_circle_button.dart';
+import '../../features/customer/domain/customer_models.dart';
 
 Future<T?> openShopPage<T>(BuildContext context, Widget page) {
   final theme = Theme.of(context);
@@ -27,6 +28,8 @@ Future<bool> accountAction(
           ? error.message
           : error is ArgumentError
           ? error.message.toString()
+          : error is CustomerApiFailure
+          ? error.message
           : 'No se pudieron guardar los cambios. Inténtalo de nuevo.';
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
@@ -37,6 +40,9 @@ Future<bool> accountAction(
 
 String accountDate(BuildContext context, DateTime date) =>
     MaterialLocalizations.of(context).formatMediumDate(date.toLocal());
+String accountPeruDate(BuildContext context, DateTime date) =>
+    MaterialLocalizations.of(context)
+        .formatMediumDate(date.toUtc().subtract(const Duration(hours: 5)));
 String accountDateTime(BuildContext context, DateTime date) {
   final local = date.toLocal();
   return '${accountDate(context, local)} · ${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(local))}';

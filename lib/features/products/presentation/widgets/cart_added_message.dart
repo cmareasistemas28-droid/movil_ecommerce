@@ -26,9 +26,10 @@ class CartAddedMessageController extends ChangeNotifier {
 
 /// Reserves one text line so confirmation never overlaps content or moves controls.
 class CartAddedMessage extends StatelessWidget {
-  const CartAddedMessage({super.key, required this.controller});
+  const CartAddedMessage({super.key, required this.controller, this.maxLines});
 
   final CartAddedMessageController controller;
+  final int? maxLines;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -42,6 +43,8 @@ class CartAddedMessage extends StatelessWidget {
         liveRegion: true,
         child: Text(
           'Se agregó al carrito',
+          maxLines: maxLines,
+          overflow: maxLines == null ? null : TextOverflow.ellipsis,
           key: const Key('cart-added-message'),
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(

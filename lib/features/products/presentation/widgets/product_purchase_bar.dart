@@ -14,6 +14,7 @@ class ProductPurchaseBar extends StatelessWidget {
     required this.onQuantityChanged,
     required this.onAdd,
     required this.messageController,
+    this.unavailableLabel,
   });
 
   final int quantity;
@@ -22,6 +23,7 @@ class ProductPurchaseBar extends StatelessWidget {
   final ValueChanged<int> onQuantityChanged;
   final VoidCallback? onAdd;
   final CartAddedMessageController messageController;
+  final String? unavailableLabel;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -87,7 +89,7 @@ class ProductPurchaseBar extends StatelessWidget {
                       child: Text(
                         available > 0
                             ? 'Agregar'
-                            : 'Stock máximo en tu carrito',
+                            : unavailableLabel ?? 'Stock máximo en tu carrito',
                         textAlign: TextAlign.center,
                       ),
                     ),

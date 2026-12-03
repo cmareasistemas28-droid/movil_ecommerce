@@ -19,19 +19,19 @@ abstract final class AppTheme {
       primary: dark ? ReferenceColors.accentLight : ReferenceColors.accent,
       onPrimary: dark ? ReferenceColors.ink : Colors.white,
       primaryContainer: dark
-          ? const Color(0xFF3E2529)
+          ? const Color(0xFF3F0808)
           : ReferenceColors.accentTint,
       onPrimaryContainer: dark
-          ? const Color(0xFFFFDADD)
-          : const Color(0xFF7A2630),
+          ? const Color(0xFFFFDAD7)
+          : const Color(0xFF7A0805),
       secondary: dark ? ReferenceColors.accentLight : ReferenceColors.accent,
       onSecondary: dark ? ReferenceColors.ink : Colors.white,
       secondaryContainer: dark
-          ? const Color(0xFF3E2529)
+          ? const Color(0xFF3F0808)
           : ReferenceColors.accentTint,
       onSecondaryContainer: dark
-          ? const Color(0xFFFFDADD)
-          : const Color(0xFF7A2630),
+          ? const Color(0xFFFFDAD7)
+          : const Color(0xFF7A0805),
       surface: dark ? const Color(0xFF191919) : Colors.white,
       surfaceDim: dark ? const Color(0xFF191919) : const Color(0xFFF2F2F2),
       surfaceBright: dark ? const Color(0xFF383838) : Colors.white,
@@ -140,14 +140,14 @@ abstract final class AppTheme {
 }
 
 abstract final class ReferenceColors {
-  static const coral = Color(0xFFFF765F);
-  static const accent = Color(0xFFFF593C);
-  static const accentLight = Color(0xFFFFA38F);
-  static const accentTint = Color(0xFFFFF2EF);
+  static const accent = Color(0xFFE60400);
+  static const coral = accent;
+  static const accentLight = Color(0xFFFF8A80);
+  static const accentTint = Color(0xFFFFF0EF);
   static const ink = Color(0xFF222421);
   static const muted = Color(0xFF74787C);
   static const tile = Color(0xFFF2F2F2);
   static const restaurant = accentTint;
   static const taxi = Color(0xFFDFEFFF);
-  static const avatar = Color(0xFF6F80D8);
+  static const avatar = accent;
 }

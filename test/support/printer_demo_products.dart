@@ -1,4 +1,4 @@
-import '../../domain/entities/product.dart';
+import 'package:cibermax_movil/features/products/domain/entities/product.dart';
 
 // Source descriptions/prices: the four user-provided PRODUCTOS folders.
 const _printerBases = [

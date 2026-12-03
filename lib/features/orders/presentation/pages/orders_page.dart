@@ -4,6 +4,7 @@ import '../../../../app/store/shop_scope.dart';
 import '../../../../shared/extensions/money.dart';
 import '../../../../shared/widgets/account_layout.dart';
 import '../../../../shared/widgets/shop_layout.dart';
+import '../../../../shared/widgets/source_image.dart';
 import '../widgets/order_status_badge.dart';
 import 'order_detail_page.dart';
 
@@ -37,17 +38,11 @@ class OrdersPage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (order.lines.isNotEmpty) ...[
-                        Image.asset(
-                          order.lines.first.imageAsset,
+                        SourceImage(
+                          source: order.lines.first.imageAsset,
                           width: 72,
                           height: 76,
-                          fit: BoxFit.contain,
                           excludeFromSemantics: true,
-                          errorBuilder: (_, _, _) => const SizedBox(
-                            width: 72,
-                            height: 76,
-                            child: Icon(Icons.inventory_2_outlined),
-                          ),
                         ),
                         const SizedBox(width: 12),
                       ],
@@ -56,16 +51,14 @@ class OrdersPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              order.lines
-                                  .map(
-                                    (line) => '${line.quantity} × ${line.name}',
-                                  )
-                                  .join('\n'),
+                              'Pedido ${order.id}',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.titleMedium,
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              order.id,
+                              '${order.quantity} ${order.quantity == 1 ? 'producto' : 'productos'}',
                               style: TextStyle(
                                 fontSize: 12,
                                 color: theme.colorScheme.onSurfaceVariant,

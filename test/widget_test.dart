@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:cibermax_movil/app/app.dart';
+
+import 'support/test_catalog_app.dart';
+
 import 'package:cibermax_movil/app/store/shop_scope.dart';
 import 'package:cibermax_movil/features/home/presentation/pages/home_page.dart';
 import 'package:cibermax_movil/features/cart/presentation/pages/cart_page.dart';
@@ -71,12 +73,12 @@ void main() {
   testWidgets('favorites show only saved products and update when removed', (
     tester,
   ) async {
-    await tester.pumpWidget(const CibermaxApp());
+    await tester.pumpWidget(const TestCatalogApp());
     await tester.pumpAndSettle();
     final shop = ShopScope.of(tester.element(find.byType(HomePage)));
     shop.toggleFavorite('hp-smart-tank-315');
     shop.toggleFavorite('epson-ecotank-l3110');
-    expect(find.byKey(const Key('empty-home')), findsOneWidget);
+    expect(find.byKey(const Key('home-content')), findsOneWidget);
     await previewSignIn(tester);
     await tester.scrollUntilVisible(
       find.text('Mis favoritos'),
@@ -112,7 +114,7 @@ void main() {
     expect(find.byType(ProductCard), findsNothing);
     expect(find.text('Guarda lo que te gusta'), findsOneWidget);
     expect(
-      find.text('Toca el corazón de un producto para guardarlo aquí.'),
+      find.text('Toca el ícono de guardar de un producto para añadirlo aquí.'),
       findsOneWidget,
     );
     expect(shop.isFavorite('hp-smart-tank-315'), isFalse);
@@ -123,7 +125,7 @@ void main() {
   testWidgets(
     'uploaded printers have photos, gallery and searchable demo copies',
     (tester) async {
-      await tester.pumpWidget(const CibermaxApp());
+      await tester.pumpWidget(const TestCatalogApp());
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(NavigationDestination, 'Productos'));
       await tester.pumpAndSettle();
@@ -229,7 +231,7 @@ void main() {
         tester.view.resetPhysicalSize();
         tester.view.resetDevicePixelRatio();
       });
-      await tester.pumpWidget(const CibermaxApp());
+      await tester.pumpWidget(const TestCatalogApp());
       await tester.pumpAndSettle();
       await openCatalog(tester);
       expect(find.text('80 productos'), findsOneWidget);
@@ -311,13 +313,13 @@ void main() {
   testWidgets('bottom destinations keep navigation and open the profile menu', (
     tester,
   ) async {
-    await tester.pumpWidget(const CibermaxApp());
+    await tester.pumpWidget(const TestCatalogApp());
     await tester.pumpAndSettle();
     expect(find.byTooltip('Abrir menú'), findsNothing);
     expect(find.byType(NavigationDestination), findsNWidgets(5));
-    expect(find.byKey(const Key('empty-home')), findsOneWidget);
-    expect(find.byType(TextField), findsNothing);
-    expect(find.byTooltip('Ver carrito, 0 productos'), findsNothing);
+    expect(find.byKey(const Key('home-content')), findsOneWidget);
+    expect(find.byKey(const Key('home-search')), findsOneWidget);
+    expect(find.byTooltip('Ver carrito, 0 productos'), findsOneWidget);
     expect(find.byType(StretchingOverscrollIndicator), findsNothing);
     expect(find.byType(GlowingOverscrollIndicator), findsNothing);
     expect(
@@ -378,9 +380,9 @@ void main() {
   testWidgets('profile editing, locked email, date, password and logout', (
     tester,
   ) async {
-    await tester.pumpWidget(const CibermaxApp());
+    await tester.pumpWidget(const TestCatalogApp());
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('empty-home')), findsOneWidget);
+    expect(find.byKey(const Key('home-content')), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
     await previewSignIn(tester);
     expect(find.text('Jack Perez'), findsOneWidget);
@@ -419,12 +421,12 @@ void main() {
       find.byKey(const ValueKey('profile-field-Tipo de documento')),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('CIP'));
-    await tester.enterText(find.byType(TextField), '12345678');
+    await tester.tap(find.text('CE'));
+    await tester.enterText(find.byType(TextField), 'ABC123456');
     await tester.tap(find.text('Guardar documento'));
     await tester.pumpAndSettle();
-    expect(find.text('CIP'), findsOneWidget);
-    expect(find.text('12345678'), findsOneWidget);
+    expect(find.text('CE'), findsOneWidget);
+    expect(find.text('ABC123456'), findsOneWidget);
 
     await revealField('Número de documento');
     await tester.tap(
@@ -440,8 +442,8 @@ void main() {
       -100,
       scrollable: find.byType(Scrollable).last,
     );
-    expect(find.text('CIP'), findsOneWidget);
-    expect(find.text('12345678'), findsOneWidget);
+    expect(find.text('CE'), findsOneWidget);
+    expect(find.text('ABC123456'), findsOneWidget);
     expect(find.text('99999999'), findsNothing);
 
     await revealField('Fecha de nacimiento');
@@ -517,7 +519,7 @@ void main() {
   testWidgets(
     'catalog searches uploaded printers and confirms quick additions',
     (tester) async {
-      await tester.pumpWidget(const CibermaxApp());
+      await tester.pumpWidget(const TestCatalogApp());
       await tester.pumpAndSettle();
       await openCatalog(tester);
       await tester.enterText(find.byType(TextField), 'inexistente');
@@ -559,7 +561,7 @@ void main() {
   testWidgets(
     'product, favorite, address and checkout create a visible order',
     (tester) async {
-      await tester.pumpWidget(const CibermaxApp());
+      await tester.pumpWidget(const TestCatalogApp());
       await tester.pumpAndSettle();
       await openCatalog(tester);
       await tester.scrollUntilVisible(
@@ -653,7 +655,7 @@ void main() {
   testWidgets('detail total follows quantity and respects remaining stock', (
     tester,
   ) async {
-    await tester.pumpWidget(const CibermaxApp());
+    await tester.pumpWidget(const TestCatalogApp());
     await tester.pumpAndSettle();
     final shop = ShopScope.of(tester.element(find.byType(HomePage)));
     final product = shop.products.firstWhere(
@@ -739,7 +741,7 @@ void main() {
           tester.platformDispatcher.clearTextScaleFactorTestValue();
           tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
         });
-        await tester.pumpWidget(const CibermaxApp());
+        await tester.pumpWidget(const TestCatalogApp());
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         await tester.tap(

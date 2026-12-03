@@ -12,6 +12,7 @@ import '../../features/orders/presentation/pages/orders_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/reviews/presentation/pages/my_reviews_page.dart';
 import '../../features/orders/presentation/pages/order_detail_page.dart';
+import '../../features/returns/presentation/pages/returns_page.dart';
 
 abstract final class AppRouter {
   static const splash = '/';
@@ -40,6 +41,8 @@ abstract final class AppRouter {
         page = const AddressesPage();
       case '/orders':
         page = const OrdersPage();
+      case '/returns':
+        page = const ReturnsPage();
       case '/notifications':
         page = const NotificationsPage();
       case '/my-reviews':

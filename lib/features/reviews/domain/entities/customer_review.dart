@@ -5,8 +5,17 @@ class CustomerReview {
     required this.rating,
     required this.comment,
     required this.createdAt,
+    this.id,
+    this.productSlug,
+    this.productImage,
+    this.author,
+    this.productActive = true,
+    this.updatedAt,
   });
   final String productId;
+  final String? id, productSlug, productImage, author;
+  final bool productActive;
+  final DateTime? updatedAt;
   final String productName;
   final int rating;
   final String comment;

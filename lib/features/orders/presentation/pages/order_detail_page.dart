@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../../app/store/shop_scope.dart';
 import '../../../../shared/extensions/money.dart';
 import '../../../../shared/widgets/account_layout.dart';
+import '../../../../shared/widgets/source_image.dart';
 import '../../domain/entities/customer_order.dart';
 import '../widgets/order_status_badge.dart';
+import '../../../returns/presentation/pages/return_form_page.dart';
 
 class OrderDetailPage extends StatelessWidget {
   const OrderDetailPage({super.key, required this.orderId});
@@ -27,6 +29,16 @@ class OrderDetailPage extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         OrderStatusBadge(status: order.status),
+        if (ShopScope.of(context).returnDrafts?.authenticated == true) ...[
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            key: const Key('order-request-return'),
+            onPressed: () =>
+                openShopPage<bool>(context, ReturnFormPage(orderId: order.id)),
+            icon: const Icon(Icons.assignment_return_outlined),
+            label: const Text('Solicitar cambio o devolución'),
+          ),
+        ],
         const SizedBox(height: 24),
         Text('Estado del pedido', style: theme.textTheme.titleLarge),
         const SizedBox(height: 12),
@@ -45,7 +57,7 @@ class OrderDetailPage extends StatelessWidget {
                             ? Icons.check_circle_rounded
                             : Icons.radio_button_unchecked,
                         color: status.index <= order.status.index
-                            ? theme.colorScheme.primary
+                            ? OrderStatusBadge.colorOf(context, status)
                             : theme.colorScheme.onSurfaceVariant,
                         size: 22,
                       ),
@@ -98,17 +110,11 @@ class OrderDetailPage extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image.asset(
-                  line.imageAsset,
+                SourceImage(
+                  source: line.imageAsset,
                   width: 64,
                   height: 64,
-                  fit: BoxFit.contain,
                   semanticLabel: line.name,
-                  errorBuilder: (_, _, _) => const SizedBox(
-                    width: 64,
-                    height: 64,
-                    child: Icon(Icons.inventory_2_outlined),
-                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

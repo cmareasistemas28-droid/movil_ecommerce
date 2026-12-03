@@ -84,6 +84,11 @@ class CartPage extends StatelessWidget {
                               value: soles(shop.subtotalCents),
                             ),
                             const SizedBox(height: 16),
+                            const _SummaryRow(
+                              label: 'IGV (18%)',
+                              value: 'Incluido',
+                            ),
+                            const SizedBox(height: 16),
                             _SummaryRow(
                               label: 'Costo de envío',
                               value: soles(shop.shippingCents),
@@ -123,7 +128,7 @@ class CartPage extends StatelessWidget {
                       FilledButton(
                         key: const Key('place-order'),
                         onPressed:
-                            shop.selectedAddress == null ||
+                            !shop.deliveryAddressReady ||
                                 shop.checkoutInProgress
                             ? null
                             : () => _buy(context),
